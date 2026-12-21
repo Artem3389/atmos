@@ -1,0 +1,56 @@
+# Local files
+.DS_Store
+Thumbs.db
+.directory
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*~
+
+# Secrets and signing material
+.env
+.env.*
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.pem
+*.key
+*.crt
+*.properties
+secrets/
+credentials/
+
+# Android source and build files
+.gradle/
+.kotlin/
+build/
+app/
+gradle/
+*.kt
+*.kts
+*.java
+*.aab
+*.apk
+*.apks
+*.dex
+*.class
+
+# Archives and backups
+*.zip
+*.tar
+*.tar.gz
+*.bak
+*.backup
+
+# Local development utilities
+*.py
+__pycache__/
+.venv/
+
+# Private working directories
+Reports/
+AtmosBackups/
+original/
