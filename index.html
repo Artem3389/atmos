@@ -1,0 +1,564 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111e">
+  <meta name="description" content="Atmos is a clear, thoughtful weather app for Android. Explore forecasts, air-quality context and the latest stable APK.">
+  <meta property="og:title" content="Atmos — Weather at a glance">
+  <meta property="og:description" content="A clear, thoughtful weather app for Android.">
+  <meta property="og:url" content="https://artem3389.github.io/atmos/">
+  <title>Atmos — Weather at a glance</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07111e;
+      --panel: #0e1a2a;
+      --text: #edf3fc;
+      --muted: #a7b5c8;
+      --line: rgba(188, 207, 232, 0.14);
+      --blue: #a9c9ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 78% 8%, rgba(56, 104, 164, 0.2), transparent 36%),
+        radial-gradient(ellipse at 12% 55%, rgba(24, 73, 97, 0.12), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    a:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 20px;
+      z-index: 5;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #fff;
+      color: #07111e;
+    }
+
+    .skip-link:focus { top: 12px; }
+
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 17, 30, 0.78);
+      backdrop-filter: blur(16px);
+    }
+
+    .header-inner {
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.18rem;
+      font-weight: 750;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #102039;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .nav-links a:hover,
+    .footer-links a:hover { color: var(--text); }
+
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      font-size: 0.94rem;
+      font-weight: 720;
+      transition: transform 160ms ease, background 160ms ease;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+
+    .button-primary {
+      background: linear-gradient(135deg, #d5e5ff, #91bbff);
+      color: #081321;
+      box-shadow: 0 10px 28px rgba(83, 137, 213, 0.18);
+    }
+
+    .button-secondary {
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--text);
+    }
+
+    .button-small {
+      min-height: 42px;
+      padding: 9px 15px;
+      white-space: nowrap;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      align-items: center;
+      gap: 42px;
+      padding-top: 78px;
+      padding-bottom: 92px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      color: var(--blue);
+      font-size: 0.76rem;
+      font-weight: 750;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 650px;
+      margin-bottom: 22px;
+      font-size: clamp(3.2rem, 6.2vw, 5.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.065em;
+    }
+
+    .hero-intro {
+      max-width: 540px;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: 1.12rem;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-meta {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .hero-meta span { padding-inline: 5px; color: var(--blue); }
+
+    .screen-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      perspective: 1000px;
+    }
+
+    .screen {
+      flex: 1;
+      min-width: 0;
+      max-width: 188px;
+      margin: 0;
+      padding: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(196, 215, 241, 0.2);
+      border-radius: 26px;
+      background: linear-gradient(145deg, #1b2b40, #0b1523);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.42);
+    }
+
+    .screen img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 19px;
+    }
+
+    .screen-left { transform: rotate(-5deg) translateY(12px); }
+    .screen-center { z-index: 1; transform: translateY(-5px); }
+    .screen-right { transform: rotate(5deg) translateY(12px); }
+
+    .visual-caption {
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    .section {
+      padding: 82px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      max-width: 700px;
+      margin-bottom: 34px;
+    }
+
+    .section-heading h2,
+    .download-copy h2 {
+      margin-bottom: 14px;
+      font-size: clamp(2.1rem, 4vw, 3.25rem);
+      line-height: 1.12;
+      letter-spacing: -0.05em;
+    }
+
+    .section-heading > p:last-child,
+    .download-copy > p:last-child {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      min-height: 220px;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      background: linear-gradient(145deg, rgba(18, 32, 51, 0.9), rgba(12, 23, 38, 0.82));
+    }
+
+    .feature-number {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+      border: 1px solid rgba(169, 201, 255, 0.2);
+      border-radius: 12px;
+      background: rgba(112, 160, 225, 0.1);
+      color: var(--blue);
+      font-size: 0.82rem;
+      font-weight: 750;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 9px;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+    }
+
+    .feature-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .source-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .info-icon {
+      width: 25px;
+      height: 25px;
+      flex: 0 0 25px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(169, 201, 255, 0.12);
+      color: var(--blue);
+      font-weight: 750;
+    }
+
+    .source-note p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.91rem;
+    }
+
+    .source-note strong { color: var(--text); }
+
+    .download-section { padding: 26px 0 82px; }
+
+    .download-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 32px;
+      padding: clamp(26px, 5vw, 50px);
+      border: 1px solid rgba(169, 201, 255, 0.18);
+      border-radius: 27px;
+      background: linear-gradient(120deg, rgba(30, 58, 94, 0.7), rgba(14, 25, 42, 0.95));
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
+    }
+
+    .download-copy h2 { max-width: 600px; }
+
+    .download-action { min-width: 245px; }
+
+    .download-action .button { width: 100%; }
+
+    .download-meta {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .site-footer {
+      padding: 25px 0 32px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-inner p { margin: 0; }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 42px;
+        padding-top: 64px;
+      }
+
+      .hero-copy { max-width: 700px; }
+      .hero-visual { width: min(100%, 650px); margin-inline: auto; }
+      .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .download-panel { grid-template-columns: 1fr; }
+      .download-action { width: min(100%, 340px); }
+    }
+
+    @media (max-width: 700px) {
+      .container { width: calc(100% - 36px); }
+      .header-inner { min-height: 70px; }
+      .nav-links { display: none; }
+      .hero { gap: 36px; padding-top: 52px; padding-bottom: 68px; }
+      h1 { font-size: clamp(3rem, 12vw, 4.4rem); }
+      .screen-row { gap: 9px; }
+      .screen { padding: 5px; border-radius: 22px; }
+      .screen img { border-radius: 17px; }
+      .section { padding: 64px 0; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature-card { min-height: auto; }
+      .download-section { padding: 22px 0 62px; }
+      .download-panel { gap: 23px; border-radius: 22px; }
+      .download-action { width: 100%; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Atmos home">
+        <span class="brand-mark">
+          <img src="branding/atmos.png" alt="" width="42" height="42">
+        </span>
+        <span>Atmos</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#air-quality">Air quality</a>
+        <a href="https://github.com/Artem3389/atmos" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <a class="button button-primary button-small"
+         href="https://github.com/Artem3389/atmos/releases/latest"
+         target="_blank" rel="noopener noreferrer">Get the APK</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> A weather app for Android</p>
+        <h1 id="hero-title">Weather,<br>at a glance.</h1>
+        <p class="hero-intro">
+          Current conditions, hourly and daily forecasts, and air-quality context —
+          brought together in a calm, easy-to-read Android app.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary"
+             href="https://github.com/Artem3389/atmos/releases/latest"
+             target="_blank" rel="noopener noreferrer">
+            Get the stable APK <span aria-hidden="true">↗</span>
+          </a>
+          <a class="button button-secondary" href="#features">Explore features</a>
+        </div>
+
+        <p class="hero-meta">Free to download <span>·</span> Android 8.0 or later</p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="screen-row" aria-label="Atmos app screenshots">
+          <figure class="screen screen-left">
+            <img src="Screenshot_20261225-180400.png" alt="Screenshot of the Atmos Android app">
+          </figure>
+          <figure class="screen screen-center">
+            <img src="Screenshot_20261225-180426.png" alt="Screenshot of the Atmos Android app">
+          </figure>
+          <figure class="screen screen-right">
+            <img src="Screenshot_20261225-180432.png" alt="Screenshot of the Atmos Android app">
+          </figure>
+        </div>
+        <p class="visual-caption">A closer look at Atmos on Android</p>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Made for everyday use</p>
+          <h2>The forecast, made easier to read.</h2>
+          <p>Useful weather information, presented with clarity and without unnecessary clutter.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-number" aria-hidden="true">01</span>
+            <h3>Clear forecasts</h3>
+            <p>Check current conditions and follow hourly and daily forecasts in one focused view.</p>
+          </article>
+
+          <article class="feature-card" id="air-quality">
+            <span class="feature-number" aria-hidden="true">02</span>
+            <h3>Air quality with context</h3>
+            <p>Atmos identifies its air-quality information as model-based, so it is not mistaken for a nearby station measurement.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-number" aria-hidden="true">03</span>
+            <h3>Useful at a glance</h3>
+            <p>Home-screen widgets and concise weather guidance help keep useful details close by.</p>
+          </article>
+        </div>
+
+        <div class="source-note">
+          <span class="info-icon" aria-hidden="true">i</span>
+          <p><strong>About air-quality data.</strong> In the current stable app, this information is based on the CAMS model via Open-Meteo. It is a modeled estimate, not a measurement from a local monitoring station.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="download-section" id="download">
+      <div class="container">
+        <div class="download-panel">
+          <div class="download-copy">
+            <p class="eyebrow">Download Atmos</p>
+            <h2>Your next forecast is one tap away.</h2>
+            <p>Open the latest stable release on GitHub for the APK, version details and SHA-256 checksum.</p>
+          </div>
+
+          <div class="download-action">
+            <a class="button button-primary"
+               href="https://github.com/Artem3389/atmos/releases/latest"
+               target="_blank" rel="noopener noreferrer">
+              Open latest stable release <span aria-hidden="true">↗</span>
+            </a>
+            <p class="download-meta">Free · Android 8.0 or later · Stable APK</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Atmos — weather at a glance.</p>
+      <div class="footer-links">
+        <a href="https://github.com/Artem3389/atmos" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/Artem3389/atmos/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
