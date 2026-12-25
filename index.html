@@ -7,10 +7,11 @@ layout: null
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07111e">
-  <meta name="description" content="Atmos is a clear, thoughtful weather app for Android. Explore forecasts, air-quality context and the latest stable APK.">
+  <meta name="description" content="Atmos is a clear weather app for Android. Download the latest stable APK.">
   <meta property="og:title" content="Atmos — Weather at a glance">
-  <meta property="og:description" content="A clear, thoughtful weather app for Android.">
+  <meta id="og-description" property="og:description" content="A clear weather app for Android.">
   <meta property="og:url" content="https://artem3389.github.io/atmos/">
+  <meta property="og:image" content="https://artem3389.github.io/atmos/branding/atmos.png">
   <title>Atmos — Weather at a glance</title>
 
   <style>
@@ -18,24 +19,31 @@ layout: null
       color-scheme: dark;
       --bg: #07111e;
       --panel: #0e1a2a;
+      --panel-light: #122239;
       --text: #edf3fc;
-      --muted: #a7b5c8;
-      --line: rgba(188, 207, 232, 0.14);
+      --muted: #a9b7ca;
+      --line: rgba(190, 210, 238, 0.15);
       --blue: #a9c9ff;
+      --blue-dark: #081321;
     }
 
     * { box-sizing: border-box; }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
 
     body {
+      min-width: 320px;
       margin: 0;
       background:
-        radial-gradient(ellipse at 78% 8%, rgba(56, 104, 164, 0.2), transparent 36%),
-        radial-gradient(ellipse at 12% 55%, rgba(24, 73, 97, 0.12), transparent 40%),
+        radial-gradient(ellipse at 78% 5%, rgba(73, 119, 180, 0.19), transparent 35%),
+        radial-gradient(ellipse at 8% 52%, rgba(30, 91, 116, 0.12), transparent 40%),
         var(--bg);
       color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 16px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
@@ -43,49 +51,56 @@ layout: null
 
     a { color: inherit; text-decoration: none; }
 
-    a:focus-visible {
+    a:focus-visible,
+    select:focus-visible {
       outline: 3px solid var(--blue);
       outline-offset: 4px;
     }
 
+    h1, h2, h3, p { margin-top: 0; }
+
     .container {
-      width: min(1120px, calc(100% - 48px));
+      width: min(1160px, calc(100% - 48px));
       margin-inline: auto;
     }
 
     .skip-link {
       position: absolute;
+      z-index: 30;
       top: -60px;
       left: 20px;
-      z-index: 5;
       padding: 10px 14px;
       border-radius: 10px;
       background: #fff;
-      color: #07111e;
+      color: var(--blue-dark);
     }
 
     .skip-link:focus { top: 12px; }
 
     .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
       border-bottom: 1px solid var(--line);
-      background: rgba(7, 17, 30, 0.78);
+      background: rgba(7, 17, 30, 0.88);
       backdrop-filter: blur(16px);
     }
 
     .header-inner {
-      min-height: 80px;
+      min-height: 76px;
       display: flex;
       align-items: center;
-      gap: 30px;
+      gap: 25px;
     }
 
     .brand {
       display: inline-flex;
+      flex: 0 0 auto;
       align-items: center;
-      gap: 12px;
-      font-size: 1.18rem;
+      gap: 11px;
+      font-size: 1.16rem;
       font-weight: 750;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.035em;
     }
 
     .brand-mark {
@@ -105,38 +120,83 @@ layout: null
       object-fit: contain;
     }
 
-    .nav-links {
+    .main-nav {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 25px;
       margin-left: auto;
       color: var(--muted);
       font-size: 0.94rem;
     }
 
-    .nav-links a:hover,
+    .main-nav a,
+    .footer-links a { transition: color 160ms ease; }
+
+    .main-nav a:hover,
     .footer-links a:hover { color: var(--text); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .language-control {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 9px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--muted);
+    }
+
+    .language-control svg {
+      flex: 0 0 auto;
+      color: var(--blue);
+    }
+
+    .language-control select {
+      max-width: 135px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.87rem;
+      cursor: pointer;
+    }
+
+    .language-control option {
+      background: #0e1a2a;
+      color: var(--text);
+    }
 
     .button {
       min-height: 48px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 9px;
       padding: 12px 18px;
       border: 1px solid transparent;
       border-radius: 14px;
       font-size: 0.94rem;
       font-weight: 720;
-      transition: transform 160ms ease, background 160ms ease;
+      transition: transform 170ms ease, background 170ms ease;
     }
 
     .button:hover { transform: translateY(-2px); }
 
     .button-primary {
-      background: linear-gradient(135deg, #d5e5ff, #91bbff);
-      color: #081321;
+      background: linear-gradient(135deg, #d8e7ff, #94bcff);
+      color: var(--blue-dark);
       box-shadow: 0 10px 28px rgba(83, 137, 213, 0.18);
+    }
+
+    .button-primary:hover {
+      background: linear-gradient(135deg, #e5efff, #a9c9ff);
     }
 
     .button-secondary {
@@ -147,27 +207,29 @@ layout: null
 
     .button-small {
       min-height: 42px;
-      padding: 9px 15px;
+      padding: 9px 14px;
       white-space: nowrap;
     }
 
+    .button svg { flex: 0 0 auto; }
+
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
       align-items: center;
-      gap: 42px;
+      gap: 38px;
       padding-top: 78px;
-      padding-bottom: 92px;
+      padding-bottom: 88px;
     }
 
     .eyebrow {
       display: flex;
       align-items: center;
       gap: 9px;
-      margin: 0 0 18px;
+      margin-bottom: 17px;
       color: var(--blue);
       font-size: 0.76rem;
-      font-weight: 750;
+      font-weight: 760;
       letter-spacing: 0.13em;
       text-transform: uppercase;
     }
@@ -175,25 +237,25 @@ layout: null
     .eyebrow-dot {
       width: 7px;
       height: 7px;
+      flex: 0 0 7px;
       border-radius: 50%;
       background: var(--blue);
+      box-shadow: 0 0 14px rgba(169, 201, 255, 0.55);
     }
-
-    h1, h2, h3, p { margin-top: 0; }
 
     h1 {
       max-width: 650px;
       margin-bottom: 22px;
-      font-size: clamp(3.2rem, 6.2vw, 5.4rem);
+      font-size: clamp(3.2rem, 6.4vw, 5.5rem);
       line-height: 1.02;
       letter-spacing: -0.065em;
     }
 
     .hero-intro {
-      max-width: 540px;
-      margin-bottom: 28px;
+      max-width: 560px;
+      margin-bottom: 27px;
       color: var(--muted);
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       line-height: 1.75;
     }
 
@@ -204,66 +266,73 @@ layout: null
     }
 
     .hero-meta {
-      margin: 18px 0 0;
+      margin: 17px 0 0;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.89rem;
     }
 
-    .hero-meta span { padding-inline: 5px; color: var(--blue); }
-
-    .screen-row {
-      display: flex;
+    .preview-gallery {
+      display: grid;
+      grid-template-columns: 1.12fr 0.84fr 0.84fr;
       align-items: center;
-      justify-content: center;
-      gap: 13px;
-      perspective: 1000px;
+      gap: 12px;
     }
 
     .screen {
-      flex: 1;
       min-width: 0;
-      max-width: 188px;
       margin: 0;
-      padding: 6px;
-      overflow: hidden;
-      border: 1px solid rgba(196, 215, 241, 0.2);
-      border-radius: 26px;
-      background: linear-gradient(145deg, #1b2b40, #0b1523);
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.42);
     }
 
-    .screen img {
+    .screen-frame {
+      padding: 5px;
+      overflow: hidden;
+      border: 1px solid rgba(196, 215, 241, 0.2);
+      border-radius: 23px;
+      background: linear-gradient(145deg, #1b2b40, #0b1523);
+      box-shadow: 0 26px 58px rgba(0, 0, 0, 0.36);
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .screen:hover .screen-frame {
+      transform: translateY(-4px);
+      border-color: rgba(169, 201, 255, 0.4);
+    }
+
+    .screen-frame img {
       display: block;
       width: 100%;
       height: auto;
-      border-radius: 19px;
+      border-radius: 18px;
     }
 
-    .screen-left { transform: rotate(-5deg) translateY(12px); }
-    .screen-center { z-index: 1; transform: translateY(-5px); }
-    .screen-right { transform: rotate(5deg) translateY(12px); }
-
-    .visual-caption {
-      margin: 24px 0 0;
+    .screen figcaption {
+      margin-top: 10px;
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: 0.79rem;
+      text-align: center;
+    }
+
+    .gallery-note {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
       text-align: center;
     }
 
     .section {
-      padding: 82px 0;
+      padding: 78px 0;
       border-top: 1px solid var(--line);
     }
 
     .section-heading {
-      max-width: 700px;
-      margin-bottom: 34px;
+      max-width: 720px;
+      margin-bottom: 32px;
     }
 
     .section-heading h2,
     .download-copy h2 {
-      margin-bottom: 14px;
-      font-size: clamp(2.1rem, 4vw, 3.25rem);
+      margin-bottom: 13px;
+      font-size: clamp(2.05rem, 4.1vw, 3.2rem);
       line-height: 1.12;
       letter-spacing: -0.05em;
     }
@@ -285,7 +354,13 @@ layout: null
       padding: 25px;
       border: 1px solid var(--line);
       border-radius: 21px;
-      background: linear-gradient(145deg, rgba(18, 32, 51, 0.9), rgba(12, 23, 38, 0.82));
+      background: linear-gradient(145deg, rgba(18, 34, 57, 0.91), rgba(12, 23, 38, 0.84));
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(169, 201, 255, 0.32);
     }
 
     .feature-number {
@@ -293,7 +368,7 @@ layout: null
       height: 38px;
       display: grid;
       place-items: center;
-      margin-bottom: 22px;
+      margin-bottom: 21px;
       border: 1px solid rgba(169, 201, 255, 0.2);
       border-radius: 12px;
       background: rgba(112, 160, 225, 0.1);
@@ -345,35 +420,34 @@ layout: null
 
     .source-note strong { color: var(--text); }
 
-    .download-section { padding: 26px 0 82px; }
+    .download-section { padding: 25px 0 78px; }
 
     .download-panel {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
-      gap: 32px;
-      padding: clamp(26px, 5vw, 50px);
+      gap: 30px;
+      padding: clamp(26px, 5vw, 48px);
       border: 1px solid rgba(169, 201, 255, 0.18);
-      border-radius: 27px;
-      background: linear-gradient(120deg, rgba(30, 58, 94, 0.7), rgba(14, 25, 42, 0.95));
+      border-radius: 26px;
+      background: linear-gradient(120deg, rgba(30, 58, 94, 0.72), rgba(14, 25, 42, 0.96));
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
     }
 
-    .download-copy h2 { max-width: 600px; }
+    .download-copy h2 { max-width: 610px; }
 
     .download-action { min-width: 245px; }
-
     .download-action .button { width: 100%; }
 
     .download-meta {
-      margin: 12px 0 0;
+      margin: 11px 0 0;
       color: var(--muted);
       font-size: 0.82rem;
       text-align: center;
     }
 
     .site-footer {
-      padding: 25px 0 32px;
+      padding: 24px 0 31px;
       border-top: 1px solid var(--line);
       color: var(--muted);
       font-size: 0.88rem;
@@ -390,161 +464,286 @@ layout: null
 
     .footer-links {
       display: flex;
+      flex-wrap: wrap;
       gap: 20px;
     }
 
-    @media (max-width: 900px) {
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 42px;
-        padding-top: 64px;
-      }
-
-      .hero-copy { max-width: 700px; }
-      .hero-visual { width: min(100%, 650px); margin-inline: auto; }
-      .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .download-panel { grid-template-columns: 1fr; }
-      .download-action { width: min(100%, 340px); }
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 560ms ease, transform 560ms cubic-bezier(0.2, 0.7, 0.2, 1);
     }
 
-    @media (max-width: 700px) {
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 920px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 38px;
+        padding-top: 62px;
+      }
+
+      .hero-copy { max-width: 720px; }
+      .hero-visual { width: min(100%, 650px); margin-inline: auto; }
+      .download-panel { grid-template-columns: 1fr; }
+      .download-action { width: min(100%, 350px); }
+    }
+
+    @media (max-width: 760px) {
       .container { width: calc(100% - 36px); }
       .header-inner { min-height: 70px; }
-      .nav-links { display: none; }
-      .hero { gap: 36px; padding-top: 52px; padding-bottom: 68px; }
-      h1 { font-size: clamp(3rem, 12vw, 4.4rem); }
-      .screen-row { gap: 9px; }
-      .screen { padding: 5px; border-radius: 22px; }
-      .screen img { border-radius: 17px; }
-      .section { padding: 64px 0; }
+      .main-nav { display: none; }
+      .header-actions { margin-left: auto; }
       .feature-grid { grid-template-columns: 1fr; }
       .feature-card { min-height: auto; }
-      .download-section { padding: 22px 0 62px; }
-      .download-panel { gap: 23px; border-radius: 22px; }
-      .download-action { width: 100%; }
-      .footer-inner { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .section { padding: 63px 0; }
+      .download-section { padding: 20px 0 60px; }
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .container { width: calc(100% - 32px); }
+      .hero { gap: 31px; padding-top: 49px; padding-bottom: 63px; }
+      h1 { font-size: clamp(2.9rem, 12vw, 4rem); }
+      .hero-intro { font-size: 1rem; }
+      .preview-gallery {
+        grid-template-columns: 176px 145px 145px;
+        justify-content: start;
+        overflow-x: auto;
+        padding: 5px 4px 13px;
+        scroll-snap-type: x mandatory;
+      }
+      .screen { scroll-snap-align: start; }
+      .screen-frame { border-radius: 19px; }
+      .screen-frame img { border-radius: 14px; }
+      .screen figcaption { font-size: 0.74rem; }
+      .button { min-height: 46px; padding: 11px 14px; font-size: 0.89rem; }
+      .button-small { min-height: 40px; padding: 8px 10px; }
+      .language-control { min-height: 40px; padding: 5px 7px; }
+      .language-control select { max-width: 112px; font-size: 0.82rem; }
+      .download-panel { gap: 22px; border-radius: 21px; }
+      .download-action { width: 100%; min-width: 0; }
+    }
+
+    @media (max-width: 380px) {
+      .brand-word { display: none; }
+      .language-control select { max-width: 92px; }
+      .header-actions { gap: 7px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .button:hover,
+      .feature-card:hover,
+      .screen:hover .screen-frame {
+        transform: none;
+      }
     }
   </style>
 </head>
 
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Atmos home">
+      <a class="brand" href="#top">
         <span class="brand-mark">
           <img src="branding/atmos.png" alt="" width="42" height="42">
         </span>
-        <span>Atmos</span>
+        <span class="brand-word">Atmos</span>
       </a>
 
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#features">Features</a>
-        <a href="#air-quality">Air quality</a>
-        <a href="https://github.com/Artem3389/atmos" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <nav class="main-nav" aria-label="Main navigation" data-i18n-aria="navLabel">
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#air-quality" data-i18n="navAir">Air quality</a>
+        <a href="https://github.com/Artem3389/atmos"
+           target="_blank" rel="noopener noreferrer" data-i18n="navGithub">GitHub</a>
       </nav>
 
-      <a class="button button-primary button-small"
-         href="https://github.com/Artem3389/atmos/releases/latest"
-         target="_blank" rel="noopener noreferrer">Get the APK</a>
+      <div class="header-actions">
+        <label class="language-control">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M3.5 12h17M12 3c2.2 2.4 3.3 5.4 3.3 9S14.2 18.6 12 21c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z"
+                  stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <span class="visually-hidden" data-i18n="languageLabel">Choose language</span>
+          <select id="language-switcher" aria-label="Choose language" data-i18n-aria="languageLabel">
+            <option value="en">English</option>
+            <option value="pl">Polski</option>
+            <option value="uk">Українська</option>
+            <option value="ru">Русский</option>
+            <option value="de">Deutsch</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+          </select>
+        </label>
+
+        <a class="button button-primary button-small"
+           href="https://github.com/Artem3389/atmos/releases/latest"
+           target="_blank" rel="noopener noreferrer">
+          <span data-i18n="getApk">Get APK</span>
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none">
+            <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="container hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> A weather app for Android</p>
-        <h1 id="hero-title">Weather,<br>at a glance.</h1>
-        <p class="hero-intro">
-          Current conditions, hourly and daily forecasts, and air-quality context —
-          brought together in a calm, easy-to-read Android app.
+    <section class="container hero" id="top">
+      <div class="hero-copy" data-reveal>
+        <p class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span data-i18n="heroEyebrow">Weather for everyday life</span>
+        </p>
+
+        <h1 data-i18n="heroTitle">Weather, at a glance.</h1>
+
+        <p class="hero-intro" data-i18n="heroText">
+          Current conditions, hourly and daily forecasts, and clear air-quality context —
+          thoughtfully brought together in one Android app.
         </p>
 
         <div class="hero-actions">
           <a class="button button-primary"
              href="https://github.com/Artem3389/atmos/releases/latest"
              target="_blank" rel="noopener noreferrer">
-            Get the stable APK <span aria-hidden="true">↗</span>
+            <span data-i18n="downloadCta">Get the stable APK</span>
+            <span aria-hidden="true">↗</span>
           </a>
-          <a class="button button-secondary" href="#features">Explore features</a>
+          <a class="button button-secondary" href="#features" data-i18n="exploreCta">
+            Explore features
+          </a>
         </div>
 
-        <p class="hero-meta">Free to download <span>·</span> Android 8.0 or later</p>
+        <p class="hero-meta" data-i18n="platformLine">
+          Free to download · Android 8.0 or later
+        </p>
       </div>
 
-      <div class="hero-visual">
-        <div class="screen-row" aria-label="Atmos app screenshots">
-          <figure class="screen screen-left">
-            <img src="Screenshot_20261225-180400.png" alt="Screenshot of the Atmos Android app">
+      <div class="hero-visual" data-reveal>
+        <div class="preview-gallery">
+          <figure class="screen">
+            <div class="screen-frame">
+              <img src="atmos-main.png" alt="Current weather" data-i18n-alt="capMain"
+                   width="1080" height="2400" decoding="async" fetchpriority="high">
+            </div>
+            <figcaption data-i18n="capMain">Current weather</figcaption>
           </figure>
-          <figure class="screen screen-center">
-            <img src="Screenshot_20261225-180426.png" alt="Screenshot of the Atmos Android app">
+
+          <figure class="screen">
+            <div class="screen-frame">
+              <img src="atmos-forecast.png" alt="Forecast and charts" data-i18n-alt="capForecast"
+                   width="1080" height="2400" loading="lazy" decoding="async">
+            </div>
+            <figcaption data-i18n="capForecast">Forecast and charts</figcaption>
           </figure>
-          <figure class="screen screen-right">
-            <img src="Screenshot_20261225-180432.png" alt="Screenshot of the Atmos Android app">
+
+          <figure class="screen">
+            <div class="screen-frame">
+              <img src="atmos-air-quality.png" alt="Air quality" data-i18n-alt="capAir"
+                   width="1080" height="2400" loading="lazy" decoding="async">
+            </div>
+            <figcaption data-i18n="capAir">Air quality</figcaption>
           </figure>
         </div>
-        <p class="visual-caption">A closer look at Atmos on Android</p>
+
+        <p class="gallery-note" data-i18n="screenshotNote">
+          Screenshots show the app interface; weather values and times reflect when they were captured.
+        </p>
       </div>
     </section>
 
     <section class="section" id="features">
       <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Made for everyday use</p>
-          <h2>The forecast, made easier to read.</h2>
-          <p>Useful weather information, presented with clarity and without unnecessary clutter.</p>
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow" data-i18n="featuresEyebrow">Thoughtfully made for everyday use</p>
+          <h2 data-i18n="featuresTitle">The forecast, without the clutter.</h2>
+          <p data-i18n="featuresLead">
+            Useful weather information that is easy to find, understand and use.
+          </p>
         </div>
 
         <div class="feature-grid">
-          <article class="feature-card">
+          <article class="feature-card" data-reveal>
             <span class="feature-number" aria-hidden="true">01</span>
-            <h3>Clear forecasts</h3>
-            <p>Check current conditions and follow hourly and daily forecasts in one focused view.</p>
+            <h3 data-i18n="feature1Title">Current conditions</h3>
+            <p data-i18n="feature1Text">
+              Check the weather now and see the outlook for the coming days.
+            </p>
           </article>
 
-          <article class="feature-card" id="air-quality">
+          <article class="feature-card" data-reveal>
             <span class="feature-number" aria-hidden="true">02</span>
-            <h3>Air quality with context</h3>
-            <p>Atmos identifies its air-quality information as model-based, so it is not mistaken for a nearby station measurement.</p>
+            <h3 data-i18n="feature2Title">Hourly forecasts</h3>
+            <p data-i18n="feature2Text">
+              Follow temperature changes and the chance of precipitation throughout the day.
+            </p>
           </article>
 
-          <article class="feature-card">
+          <article class="feature-card" id="air-quality" data-reveal>
             <span class="feature-number" aria-hidden="true">03</span>
-            <h3>Useful at a glance</h3>
-            <p>Home-screen widgets and concise weather guidance help keep useful details close by.</p>
+            <h3 data-i18n="feature3Title">Air quality, with context</h3>
+            <p data-i18n="feature3Text">
+              See the modeled estimate together with clear information about its source and limits.
+            </p>
           </article>
         </div>
 
-        <div class="source-note">
+        <aside class="source-note" data-reveal>
           <span class="info-icon" aria-hidden="true">i</span>
-          <p><strong>About air-quality data.</strong> In the current stable app, this information is based on the CAMS model via Open-Meteo. It is a modeled estimate, not a measurement from a local monitoring station.</p>
-        </div>
+          <p>
+            <strong data-i18n="sourceTitle">Clear data sourcing.</strong>
+            <span data-i18n="sourceText">
+              In the current stable app, air-quality information is a CAMS model estimate
+              provided via Open-Meteo — not a measurement from a local monitoring station.
+            </span>
+          </p>
+        </aside>
       </div>
     </section>
 
     <section class="download-section" id="download">
       <div class="container">
-        <div class="download-panel">
+        <div class="download-panel" data-reveal>
           <div class="download-copy">
-            <p class="eyebrow">Download Atmos</p>
-            <h2>Your next forecast is one tap away.</h2>
-            <p>Open the latest stable release on GitHub for the APK, version details and SHA-256 checksum.</p>
+            <p class="eyebrow" data-i18n="downloadEyebrow">Get Atmos</p>
+            <h2 data-i18n="downloadTitle">A clearer way to check the weather.</h2>
+            <p data-i18n="downloadText">
+              Visit the latest stable release on GitHub for the APK, version details and SHA-256 checksum.
+            </p>
           </div>
 
           <div class="download-action">
             <a class="button button-primary"
                href="https://github.com/Artem3389/atmos/releases/latest"
                target="_blank" rel="noopener noreferrer">
-              Open latest stable release <span aria-hidden="true">↗</span>
+              <span data-i18n="releaseButton">Open the latest stable release</span>
+              <span aria-hidden="true">↗</span>
             </a>
-            <p class="download-meta">Free · Android 8.0 or later · Stable APK</p>
+            <p class="download-meta" data-i18n="downloadMeta">
+              Free · Stable APK · Android 8.0 or later
+            </p>
           </div>
         </div>
       </div>
@@ -553,12 +752,381 @@ layout: null
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Atmos — weather at a glance.</p>
+      <p data-i18n="footerText">Atmos — weather at a glance.</p>
       <div class="footer-links">
-        <a href="https://github.com/Artem3389/atmos" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/Artem3389/atmos/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/Artem3389/atmos"
+           target="_blank" rel="noopener noreferrer" data-i18n="navGithub">GitHub</a>
+        <a href="https://github.com/Artem3389/atmos/releases/latest"
+           target="_blank" rel="noopener noreferrer" data-i18n="releaseButton">
+          Open the latest stable release
+        </a>
       </div>
     </div>
   </footer>
+
+  <script>
+    const translations = {
+      en: {
+        pageTitle: "Atmos — Weather at a glance",
+        description: "Atmos is a clear weather app for Android. Download the latest stable APK.",
+        skipLink: "Skip to content",
+        languageLabel: "Choose language",
+        navLabel: "Main navigation",
+        navFeatures: "Features",
+        navAir: "Air quality",
+        navGithub: "GitHub",
+        getApk: "Get APK",
+        heroEyebrow: "Weather for everyday life",
+        heroTitle: "Weather, at a glance.",
+        heroText: "Current conditions, hourly and daily forecasts, and clear air-quality context — thoughtfully brought together in one Android app.",
+        downloadCta: "Get the stable APK",
+        exploreCta: "Explore features",
+        platformLine: "Free to download · Android 8.0 or later",
+        capMain: "Current weather",
+        capForecast: "Forecast and charts",
+        capAir: "Air quality",
+        screenshotNote: "Screenshots show the app interface; weather values and times reflect when they were captured.",
+        featuresEyebrow: "Thoughtfully made for everyday use",
+        featuresTitle: "The forecast, without the clutter.",
+        featuresLead: "Useful weather information that is easy to find, understand and use.",
+        feature1Title: "Current conditions",
+        feature1Text: "Check the weather now and see the outlook for the coming days.",
+        feature2Title: "Hourly forecasts",
+        feature2Text: "Follow temperature changes and the chance of precipitation throughout the day.",
+        feature3Title: "Air quality, with context",
+        feature3Text: "See the modeled estimate together with clear information about its source and limits.",
+        sourceTitle: "Clear data sourcing.",
+        sourceText: " In the current stable app, air-quality information is a CAMS model estimate provided via Open-Meteo — not a measurement from a local monitoring station.",
+        downloadEyebrow: "Get Atmos",
+        downloadTitle: "A clearer way to check the weather.",
+        downloadText: "Visit the latest stable release on GitHub for the APK, version details and SHA-256 checksum.",
+        releaseButton: "Open the latest stable release",
+        downloadMeta: "Free · Stable APK · Android 8.0 or later",
+        footerText: "Atmos — weather at a glance."
+      },
+
+      pl: {
+        pageTitle: "Atmos — Pogoda na pierwszy rzut oka",
+        description: "Atmos to przejrzysta aplikacja pogodowa na Androida. Pobierz najnowszy stabilny plik APK.",
+        skipLink: "Przejdź do treści",
+        languageLabel: "Wybierz język",
+        navLabel: "Nawigacja główna",
+        navFeatures: "Funkcje",
+        navAir: "Jakość powietrza",
+        navGithub: "GitHub",
+        getApk: "Pobierz APK",
+        heroEyebrow: "Pogoda na co dzień",
+        heroTitle: "Pogoda na pierwszy rzut oka.",
+        heroText: "Aktualne warunki, prognozy godzinowe i dzienne oraz jasny kontekst jakości powietrza — wszystko w jednej przemyślanej aplikacji na Androida.",
+        downloadCta: "Pobierz stabilny plik APK",
+        exploreCta: "Poznaj funkcje",
+        platformLine: "Bezpłatna · Android 8.0 lub nowszy",
+        capMain: "Aktualna pogoda",
+        capForecast: "Prognoza i wykresy",
+        capAir: "Jakość powietrza",
+        screenshotNote: "Zrzuty ekranu pokazują interfejs aplikacji; pogoda i godziny odpowiadają chwili wykonania zrzutów.",
+        featuresEyebrow: "Przemyślana w każdym szczególe",
+        featuresTitle: "Prognoza bez zbędnego szumu.",
+        featuresLead: "Najważniejsze informacje o pogodzie są łatwe do znalezienia, zrozumienia i wykorzystania.",
+        feature1Title: "Warunki na dziś",
+        feature1Text: "Szybko sprawdź aktualną pogodę i prognozę na najbliższe dni.",
+        feature2Title: "Prognoza godzinowa",
+        feature2Text: "Śledź zmiany temperatury i prawdopodobieństwo opadów w ciągu dnia.",
+        feature3Title: "Jakość powietrza z kontekstem",
+        feature3Text: "Zobacz modelową ocenę jakości powietrza wraz ze źródłem danych i ważnymi zastrzeżeniami.",
+        sourceTitle: "Przejrzyste źródło danych.",
+        sourceText: " W stabilnej wersji aplikacji informacje o jakości powietrza są szacunkiem modelu CAMS udostępnianym przez Open-Meteo — nie pomiarem z lokalnej stacji.",
+        downloadEyebrow: "Pobierz Atmos",
+        downloadTitle: "Sprawdź prognozę z Atmos.",
+        downloadText: "Otwórz najnowsze stabilne wydanie na GitHubie. Znajdziesz tam plik APK, informacje o wersji i sumę kontrolną SHA-256.",
+        releaseButton: "Otwórz najnowsze wydanie",
+        downloadMeta: "Bezpłatnie · stabilny APK · Android 8.0 lub nowszy",
+        footerText: "Atmos — pogoda na pierwszy rzut oka."
+      },
+
+      uk: {
+        pageTitle: "Atmos — погода з першого погляду",
+        description: "Atmos — зрозумілий застосунок погоди для Android. Завантажте останній стабільний APK.",
+        skipLink: "Перейти до вмісту",
+        languageLabel: "Виберіть мову",
+        navLabel: "Основна навігація",
+        navFeatures: "Можливості",
+        navAir: "Якість повітря",
+        navGithub: "GitHub",
+        getApk: "Завантажити APK",
+        heroEyebrow: "Погода на щодень",
+        heroTitle: "Погода з першого погляду.",
+        heroText: "Поточні умови, погодинний і щоденний прогноз та зрозумілий контекст якості повітря — в одному продуманому застосунку для Android.",
+        downloadCta: "Завантажити стабільний APK",
+        exploreCta: "Можливості",
+        platformLine: "Безкоштовно · Android 8.0 або новіша версія",
+        capMain: "Поточна погода",
+        capForecast: "Прогноз і графіки",
+        capAir: "Якість повітря",
+        screenshotNote: "Знімки екрана показують інтерфейс застосунку; погода й час відповідають моменту створення знімків.",
+        featuresEyebrow: "Продумано для щоденного використання",
+        featuresTitle: "Прогноз без зайвого.",
+        featuresLead: "Важливу інформацію про погоду легко знайти, зрозуміти й використати.",
+        feature1Title: "Погода на сьогодні",
+        feature1Text: "Швидко перевіряйте поточні умови та прогноз на найближчі дні.",
+        feature2Title: "Погодинний прогноз",
+        feature2Text: "Слідкуйте за зміною температури та ймовірністю опадів протягом дня.",
+        feature3Title: "Якість повітря з поясненням",
+        feature3Text: "Переглядайте модельну оцінку якості повітря разом із джерелом даних і важливими поясненнями.",
+        sourceTitle: "Прозоре джерело даних.",
+        sourceText: " У стабільній версії застосунку інформація про якість повітря є модельною оцінкою CAMS через Open-Meteo, а не вимірюванням місцевої станції.",
+        downloadEyebrow: "Завантажити Atmos",
+        downloadTitle: "Перевірте прогноз разом з Atmos.",
+        downloadText: "Відкрийте останній стабільний реліз на GitHub. Там є APK, відомості про версію та контрольна сума SHA-256.",
+        releaseButton: "Відкрити останній реліз",
+        downloadMeta: "Безкоштовно · стабільний APK · Android 8.0 або новіша версія",
+        footerText: "Atmos — погода з першого погляду."
+      },
+
+      ru: {
+        pageTitle: "Atmos — погода с первого взгляда",
+        description: "Atmos — понятное погодное приложение для Android. Скачайте последнюю стабильную APK-версию.",
+        skipLink: "Перейти к содержимому",
+        languageLabel: "Выбрать язык",
+        navLabel: "Основная навигация",
+        navFeatures: "Возможности",
+        navAir: "Качество воздуха",
+        navGithub: "GitHub",
+        getApk: "Скачать APK",
+        heroEyebrow: "Погода на каждый день",
+        heroTitle: "Погода с первого взгляда.",
+        heroText: "Текущие условия, почасовой и дневной прогноз и понятная информация о качестве воздуха — в одном продуманном приложении для Android.",
+        downloadCta: "Скачать стабильную APK-версию",
+        exploreCta: "Возможности",
+        platformLine: "Бесплатно · Android 8.0 или новее",
+        capMain: "Текущая погода",
+        capForecast: "Прогноз и графики",
+        capAir: "Качество воздуха",
+        screenshotNote: "Скриншоты показывают интерфейс приложения; значения погоды и время соответствуют моменту создания снимков.",
+        featuresEyebrow: "Продумано для повседневного использования",
+        featuresTitle: "Прогноз без лишнего шума.",
+        featuresLead: "Главную информацию о погоде легко найти, понять и использовать.",
+        feature1Title: "Погода на сегодня",
+        feature1Text: "Быстро проверьте текущие условия и прогноз на ближайшие дни.",
+        feature2Title: "Почасовой прогноз",
+        feature2Text: "Следите за изменением температуры и вероятностью осадков в течение дня.",
+        feature3Title: "Качество воздуха с контекстом",
+        feature3Text: "Просматривайте модельную оценку качества воздуха с указанием источника и важных ограничений.",
+        sourceTitle: "Прозрачный источник данных.",
+        sourceText: " В текущей стабильной версии информация о качестве воздуха — модельная оценка CAMS через Open-Meteo, а не измерение местной станции.",
+        downloadEyebrow: "Скачать Atmos",
+        downloadTitle: "Проверяйте погоду вместе с Atmos.",
+        downloadText: "Откройте последний стабильный релиз на GitHub. Там доступны APK, сведения о версии и контрольная сумма SHA-256.",
+        releaseButton: "Открыть последний релиз",
+        downloadMeta: "Бесплатно · стабильная APK-версия · Android 8.0 или новее",
+        footerText: "Atmos — погода с первого взгляда."
+      },
+
+      de: {
+        pageTitle: "Atmos — Wetter auf einen Blick",
+        description: "Atmos ist eine übersichtliche Wetter-App für Android. Lade die neueste stabile APK herunter.",
+        skipLink: "Zum Inhalt springen",
+        languageLabel: "Sprache auswählen",
+        navLabel: "Hauptnavigation",
+        navFeatures: "Funktionen",
+        navAir: "Luftqualität",
+        navGithub: "GitHub",
+        getApk: "APK laden",
+        heroEyebrow: "Wetter für jeden Tag",
+        heroTitle: "Wetter auf einen Blick.",
+        heroText: "Aktuelle Bedingungen, Stunden- und Tagesvorhersagen sowie verständliche Informationen zur Luftqualität – in einer durchdachten Android-App.",
+        downloadCta: "Stabile APK herunterladen",
+        exploreCta: "Funktionen ansehen",
+        platformLine: "Kostenlos · Android 8.0 oder neuer",
+        capMain: "Aktuelles Wetter",
+        capForecast: "Vorhersage und Diagramme",
+        capAir: "Luftqualität",
+        screenshotNote: "Die Screenshots zeigen die App-Oberfläche; Wetterwerte und Zeitangaben entsprechen dem Aufnahmezeitpunkt.",
+        featuresEyebrow: "Durchdacht für den Alltag",
+        featuresTitle: "Die Vorhersage, klar und übersichtlich.",
+        featuresLead: "Die wichtigsten Wetterinformationen sind leicht zu finden, zu verstehen und zu nutzen.",
+        feature1Title: "Aktuelle Bedingungen",
+        feature1Text: "Prüfe das Wetter jetzt und sieh dir die Aussichten für die kommenden Tage an.",
+        feature2Title: "Stundenvorhersage",
+        feature2Text: "Verfolge Temperaturänderungen und Niederschlagswahrscheinlichkeit im Tagesverlauf.",
+        feature3Title: "Luftqualität mit Kontext",
+        feature3Text: "Sieh die modellbasierte Schätzung mit klaren Angaben zu Quelle und Einschränkungen.",
+        sourceTitle: "Transparente Datenquelle.",
+        sourceText: " In der aktuellen stabilen App-Version stammen die Luftqualitätsinformationen aus dem CAMS-Modell über Open-Meteo – keine Messung einer lokalen Messstation.",
+        downloadEyebrow: "Atmos herunterladen",
+        downloadTitle: "Wetter einfach mit Atmos prüfen.",
+        downloadText: "Auf GitHub findest du die neueste stabile Version mit APK, Versionsangaben und SHA-256-Prüfsumme.",
+        releaseButton: "Neueste stabile Version öffnen",
+        downloadMeta: "Kostenlos · stabile APK · Android 8.0 oder neuer",
+        footerText: "Atmos — Wetter auf einen Blick."
+      },
+
+      es: {
+        pageTitle: "Atmos — El tiempo de un vistazo",
+        description: "Atmos es una aplicación meteorológica clara para Android. Descarga el APK estable más reciente.",
+        skipLink: "Ir al contenido",
+        languageLabel: "Elegir idioma",
+        navLabel: "Navegación principal",
+        navFeatures: "Funciones",
+        navAir: "Calidad del aire",
+        navGithub: "GitHub",
+        getApk: "Descargar APK",
+        heroEyebrow: "El tiempo para cada día",
+        heroTitle: "El tiempo, de un vistazo.",
+        heroText: "Condiciones actuales, previsiones por hora y por día, e información clara sobre la calidad del aire, en una app Android pensada para el día a día.",
+        downloadCta: "Descargar APK estable",
+        exploreCta: "Ver funciones",
+        platformLine: "Gratis · Android 8.0 o posterior",
+        capMain: "Tiempo actual",
+        capForecast: "Previsión y gráficos",
+        capAir: "Calidad del aire",
+        screenshotNote: "Las capturas muestran la interfaz de la app; los datos y las horas corresponden al momento en que se hicieron.",
+        featuresEyebrow: "Pensada para el uso diario",
+        featuresTitle: "La previsión, sin complicaciones.",
+        featuresLead: "La información meteorológica importante es fácil de encontrar, entender y usar.",
+        feature1Title: "Condiciones actuales",
+        feature1Text: "Consulta el tiempo actual y la previsión para los próximos días.",
+        feature2Title: "Previsión por horas",
+        feature2Text: "Sigue los cambios de temperatura y la probabilidad de precipitación durante el día.",
+        feature3Title: "Calidad del aire con contexto",
+        feature3Text: "Consulta la estimación modelizada junto con información clara sobre su fuente y sus límites.",
+        sourceTitle: "Fuente de datos transparente.",
+        sourceText: " En la versión estable actual, la información sobre la calidad del aire es una estimación del modelo CAMS ofrecida mediante Open-Meteo, no una medición de una estación local.",
+        downloadEyebrow: "Descargar Atmos",
+        downloadTitle: "Consulta el tiempo con Atmos.",
+        downloadText: "En GitHub encontrarás la versión estable más reciente, el APK, los detalles de la versión y la suma SHA-256.",
+        releaseButton: "Abrir la última versión estable",
+        downloadMeta: "Gratis · APK estable · Android 8.0 o posterior",
+        footerText: "Atmos — el tiempo de un vistazo."
+      },
+
+      fr: {
+        pageTitle: "Atmos — La météo en un coup d’œil",
+        description: "Atmos est une application météo claire pour Android. Téléchargez le dernier APK stable.",
+        skipLink: "Aller au contenu",
+        languageLabel: "Choisir la langue",
+        navLabel: "Navigation principale",
+        navFeatures: "Fonctionnalités",
+        navAir: "Qualité de l’air",
+        navGithub: "GitHub",
+        getApk: "Télécharger l’APK",
+        heroEyebrow: "La météo au quotidien",
+        heroTitle: "La météo en un coup d’œil.",
+        heroText: "Conditions actuelles, prévisions heure par heure et jour par jour, et informations claires sur la qualité de l’air — réunies dans une application Android conçue avec soin.",
+        downloadCta: "Télécharger l’APK stable",
+        exploreCta: "Découvrir les fonctionnalités",
+        platformLine: "Gratuit · Android 8.0 ou version ultérieure",
+        capMain: "Météo actuelle",
+        capForecast: "Prévisions et graphiques",
+        capAir: "Qualité de l’air",
+        screenshotNote: "Les captures montrent l’interface de l’application ; les valeurs météo et les heures correspondent au moment où elles ont été prises.",
+        featuresEyebrow: "Pensée pour le quotidien",
+        featuresTitle: "Des prévisions sans superflu.",
+        featuresLead: "Les informations météo essentielles sont faciles à trouver, à comprendre et à utiliser.",
+        feature1Title: "Conditions actuelles",
+        feature1Text: "Consultez la météo actuelle et les prévisions des prochains jours.",
+        feature2Title: "Prévisions heure par heure",
+        feature2Text: "Suivez l’évolution de la température et le risque de précipitations au fil de la journée.",
+        feature3Title: "Qualité de l’air avec contexte",
+        feature3Text: "Consultez l’estimation modélisée, avec sa source et ses limites clairement indiquées.",
+        sourceTitle: "Source des données clairement indiquée.",
+        sourceText: " Dans la version stable actuelle, les informations sur la qualité de l’air sont une estimation du modèle CAMS fournie via Open-Meteo — pas une mesure d’une station locale.",
+        downloadEyebrow: "Télécharger Atmos",
+        downloadTitle: "Consultez la météo avec Atmos.",
+        downloadText: "Retrouvez sur GitHub le dernier APK stable, les détails de la version et sa somme de contrôle SHA-256.",
+        releaseButton: "Ouvrir la dernière version stable",
+        downloadMeta: "Gratuit · APK stable · Android 8.0 ou version ultérieure",
+        footerText: "Atmos — la météo en un coup d’œil."
+      }
+    };
+
+    const languageSwitcher = document.getElementById("language-switcher");
+
+    function getInitialLanguage() {
+      try {
+        const savedLanguage = localStorage.getItem("atmos-site-language");
+        if (savedLanguage && translations[savedLanguage]) return savedLanguage;
+      } catch (error) {}
+
+      const browserLanguages =
+        navigator.languages && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || "en"];
+
+      for (const browserLanguage of browserLanguages) {
+        const shortLanguage = (browserLanguage || "en")
+          .toLowerCase()
+          .split(/[-_]/)[0];
+
+        if (translations[shortLanguage]) return shortLanguage;
+      }
+
+      return "en";
+    }
+
+    function setLanguage(language, rememberChoice) {
+      const selectedLanguage = translations[language] ? language : "en";
+      const words = translations[selectedLanguage];
+
+      document.documentElement.lang = selectedLanguage;
+      document.title = words.pageTitle;
+      document.querySelector('meta[name="description"]')
+        .setAttribute("content", words.description);
+      document.getElementById("og-description")
+        .setAttribute("content", words.description);
+
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.dataset.i18n;
+        const translatedText = words[key] || translations.en[key];
+        if (translatedText) element.textContent = translatedText;
+      });
+
+      document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+        const key = element.dataset.i18nAlt;
+        const translatedText = words[key] || translations.en[key];
+        if (translatedText) element.alt = translatedText;
+      });
+
+      document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+        const key = element.dataset.i18nAria;
+        const translatedText = words[key] || translations.en[key];
+        if (translatedText) element.setAttribute("aria-label", translatedText);
+      });
+
+      languageSwitcher.value = selectedLanguage;
+
+      if (rememberChoice) {
+        try {
+          localStorage.setItem("atmos-site-language", selectedLanguage);
+        } catch (error) {}
+      }
+    }
+
+    languageSwitcher.addEventListener("change", () => {
+      setLanguage(languageSwitcher.value, true);
+    });
+
+    setLanguage(getInitialLanguage(), false);
+
+    const prefersReducedMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!prefersReducedMotion && "IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll("[data-reveal]").forEach((element) => {
+        element.classList.add("reveal");
+        revealObserver.observe(element);
+      });
+    }
+  </script>
 </body>
 </html>
