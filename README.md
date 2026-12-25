@@ -28,13 +28,11 @@ accessible, without unnecessary distractions.
 Atmos combines weather forecasts, air quality information,
 customizable cards and an animated sky in a modern Android interface.
 
-## Release status
+## Download Atmos
 
-The first public release is currently being prepared.
+[![Download latest stable APK](https://img.shields.io/badge/Download-Latest%20stable%20APK-2ea44f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Artem3389/atmos/releases/latest)
 
-The application is undergoing device testing and visual refinements.
-A signed Android APK will be available through GitHub Releases
-once the public release is ready.
+Android 8.0 or later. The release page includes the APK and its SHA-256 checksum.
 
 ## Features
 
